@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ApexFinance - Gestão de Fluxo de Caixa Inteligente</title>
+    <link rel="stylesheet" href="style.css">
+    <meta name="description" content="ApexFinance é uma plataforma de controle de fluxo de caixa e telemetria financeira em tempo real com painel analítico interativo.">
+</head>
+<body data-accent="emerald">
+
+    <div class="app-container">
+        
+        <aside class="sidebar">
+            <div class="logo-area">
+                <div class="logo-box"></div>
+                <span class="logo-title">ApexFinance</span>
+                <div class="logo-status" title="Todos os sistemas operacionais online"></div>
+            </div>
+
+            <div class="portfolio-switcher-area">
+                <label class="portfolio-switcher-label">CARTEIRA ATIVA</label>
+                <div class="portfolio-dropdown-wrapper">
+                    <select class="portfolio-select terminal-font" id="portfolio-selector">
+                        <option value="Empresa">💼 Empresa (CNPJ)</option>
+                        <option value="Pessoal">👤 Pessoal (PF)</option>
+                    </select>
+                </div>
+            </div>
+
+            <ul class="nav-links">
+                <li class="nav-link-item active" id="nav-dashboard">
+                    <a href="#">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
+                        </svg>
+                        <span>Painel Financeiro</span>
+                    </a>
+                </li>
+                <li class="nav-link-item" id="nav-metas">
+                    <a href="#">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                        </svg>
+                        <span>Poupança & Metas</span>
+                    </a>
+                </li>
+                <li class="nav-link-item" id="nav-relatorios">
+                    <a href="#">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                        </svg>
+                        <span>Relatórios Anuais</span>
+                    </a>
+                </li>
+                <li class="nav-link-item" id="nav-config">
+                    <a href="#">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                        </svg>
+                        <span>Configurações</span>
+                    </a>
+                </li>
+            </ul>
+
+            <div class="sidebar-footer">
+                <div class="terminal-status-dot"></div>
+                <div class="footer-info">
+                    <span>SECURE NODE</span>
+                    <span class="terminal-font">port: 9000</span>
+                </div>
+            </div>
+        </aside>
+
+        <main class="main-workspace">
+            
+            <!-- VIEW DASHBOARD -->
+            <div id="view-dashboard" class="app-view active">
+                <header class="anim-fade-in-up">
+                    <div class="header-meta">
+                        <h1 class="glow-accent">Inteligência Financeira</h1>
+                        <p>Controle de fluxo de caixa reativo com simulações de ledger em tempo real.</p>
+                    </div>
+                    <div class="header-controls">
+                        <div class="telemetry-time">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                            </svg>
+                            <span id="uptime-display">Uptime: 00:00:00</span>
+                        </div>
+                    </div>
+                </header>
+
+                <section class="stats-grid">
+                    <div class="cyber-panel stat-card anim-fade-in-up d-1">
+                        <div class="stat-header">
+                            <span>SALDO ATUAL</span>
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z" />
+                            </svg>
+                        </div>
+                        <div class="stat-val terminal-font glow-accent" id="stat-balance">R$ 0,00</div>
+                        <div class="stat-footer">
+                            <span class="stat-trend optimal">Líquido</span>
+                            <span>caixa total ativo</span>
+                        </div>
+                    </div>
+
+                    <div class="cyber-panel stat-card anim-fade-in-up d-2">
+                        <div class="stat-header">
+                            <span>ENTRADAS (RECEITAS)</span>
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M9 11l3-3m0 0l3 3m-3-3v8m0-13a9 9 0 110 18 9 9 0 010-18z" />
+                            </svg>
+                        </div>
+                        <div class="stat-val terminal-font" style="color: var(--status-income);" id="stat-income">R$ 0,00</div>
+                        <div class="stat-footer">
+                            <span class="stat-trend optimal" id="income-percentage">+0.0%</span>
+                            <span>rendimento líquido</span>
+                        </div>
+                    </div>
+
+                    <div class="cyber-panel stat-card anim-fade-in-up d-3">
+                        <div class="stat-header">
+                            <span>SAÍDAS (DESPESAS)</span>
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M15 13l-3 3m0 0l-3-3m3 3V8m0-5a9 9 0 110 18 9 9 0 010-18z" />
+                            </svg>
+                        </div>
+                        <div class="stat-val terminal-font" style="color: var(--status-expense);" id="stat-expense">R$ 0,00</div>
+                        <div class="stat-footer">
+                            <span class="stat-trend warning" id="expense-ratio">0.0%</span>
+                            <span>taxa de queima</span>
+                        </div>
+                    </div>
+
+                    <div class="cyber-panel stat-card anim-fade-in-up d-4">
+                        <div class="stat-header">
+                            <span>RESERVA EM METAS (TOTAL)</span>
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                            </svg>
+                        </div>
+                        <div class="stat-val terminal-font" style="color: var(--status-goal);" id="stat-goal-val">R$ 0,00</div>
+                        <div class="stat-footer" style="flex-direction: column; align-items: flex-start; gap: 0.25rem;">
+                            <div style="display: flex; justify-content: space-between; width: 100%; font-size: 0.78rem;">
+                                <span id="stat-goal-total-text">Meta Global: R$ 0,00</span>
+                                <span class="stat-trend goal-highlight" id="stat-goal-percentage">0%</span>
+                            </div>
+                            <div class="goal-progress-bar">
+                                <div class="goal-progress-fill" id="goal-progress-fill"></div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- SEÇÃO DE METAS ATIVAS NO DASHBOARD -->
+                <section class="dashboard-goals-section anim-fade-in-up d-2" id="dashboard-goals-area" style="margin-bottom: 0.5rem;">
+                    <div class="cyber-panel dashboard-goals-panel" style="padding: 1.25rem 1.5rem; display: flex; flex-direction: column; gap: 1rem;">
+                        <div style="display: flex; justify-content: space-between; align-items: center;">
+                            <div class="builder-header" style="margin: 0; display: flex; flex-direction: column; gap: 0.2rem;">
+                                <h2 style="font-size: 1.05rem; font-weight: 700; margin: 0;">Objetivos de Poupança Ativos</h2>
+                                <p style="font-size: 0.78rem; color: var(--text-secondary); margin: 0;">Acompanhe o progresso em tempo real das suas metas financeiras.</p>
+                            </div>
+                            <span class="stat-trend goal-highlight" id="dashboard-goals-counter" style="font-size: 0.78rem; font-weight: 700; padding: 0.25rem 0.6rem; border-radius: 4px;">0 Metas</span>
+                        </div>
+                        <div class="dashboard-goals-grid" id="dashboard-goals-container" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 1rem; width: 100%;">
+                            <!-- Mini cards das metas serão injetados aqui -->
+                        </div>
+                    </div>
+                </section>
+
+                <!-- CENTRAL DE INSIGHTS FINANCEIROS -->
+                <section class="dashboard-insights-section anim-fade-in-up d-3" id="dashboard-insights-area" style="margin-bottom: 0.5rem;">
+                    <div class="cyber-panel dashboard-insights-panel" style="padding: 1.25rem 1.5rem; display: flex; flex-direction: column; gap: 1rem;">
+                        <div class="builder-header" style="margin: 0; display: flex; flex-direction: column; gap: 0.2rem;">
+                            <h2 style="font-size: 1.05rem; font-weight: 700; margin: 0; display: flex; align-items: center; gap: 0.5rem;">
+                                <span class="terminal-status-dot" style="width: 8px; height: 8px; animation: blink 2s infinite ease-in-out;"></span>
+                                Central de Insights e Telemetria Ativa
+                            </h2>
+                            <p style="font-size: 0.78rem; color: var(--text-secondary); margin: 0;">Diagnósticos automatizados gerados em tempo real sobre a saúde do seu caixa.</p>
+                        </div>
+                        <div class="insights-container" id="dashboard-insights-container" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1rem; width: 100%;">
+                            <!-- Recomendações inseridas via JS -->
+                        </div>
+                    </div>
+                </section>
+
+                <section class="console-grid">
+                    <div class="cyber-panel terminal-panel anim-fade-in-up d-2">
+                        <div class="terminal-header">
+                            <div class="window-controls">
+                                <div class="dot dot-red"></div>
+                                <div class="dot dot-yellow"></div>
+                                <div class="dot dot-green"></div>
+                            </div>
+                            <div class="terminal-title">
+                                <span class="terminal-font">ledger@apexfinance_node:~</span>
+                            </div>
+                            <div class="terminal-actions">
+                                <button class="clear-console-btn" id="btn-clear" aria-label="Limpar histórico">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                                    </svg>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="terminal-filter-wrapper" style="padding: 0.55rem 1.25rem; background: rgba(2, 4, 3, 0.85); border-bottom: 1px solid rgba(255, 255, 255, 0.025);">
+                            <input type="text" id="terminal-filter" class="builder-input terminal-font" placeholder="Filtrar logs por descrição ou categoria..." style="width: 100%; font-size: 0.78rem; padding: 0.4rem 0.75rem; background: rgba(0, 0, 0, 0.35); border-color: rgba(255, 255, 255, 0.04); margin: 0; outline: none;">
+                        </div>
+                        <div class="terminal-body terminal-font" id="terminal-logs">
+                            <div class="welcome-log">
+                                <p class="welcome-accent">> [LEDGER ACTIVE] ApexFinance Real-time Cashflow Monitor v1.0.0</p>
+                                <p>Pronto para gerenciar lançamentos. Adicione despesas ou receitas abaixo para ver a atualização do saldo e do gráfico em tempo real.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="control-sidebar-grid">
+                        <div class="cyber-panel chart-card anim-fade-in-up d-3">
+                            <div class="chart-meta">
+                                <h2>Fluxo de Caixa (Histórico)</h2>
+                                <p>Projeção e oscilação diária do saldo disponível (curvas bezier)</p>
+                            </div>
+                            <div class="wave-chart-container" id="wave-container">
+                                <svg class="svg-wave-chart" id="wave-svg">
+                                    <defs>
+                                        <linearGradient id="wave-glow-grad" x1="0" y1="0" x2="0" y2="1">
+                                            <stop offset="0%" stop-color="var(--accent)" stop-opacity="0.22"></stop>
+                                            <stop offset="100%" stop-color="var(--accent)" stop-opacity="0"></stop>
+                                        </linearGradient>
+                                    </defs>
+                                    <path class="wave-path-area" id="wave-area" d=""></path>
+                                    <path class="wave-path-stroke" id="wave-stroke" d=""></path>
+                                </svg>
+                            </div>
+                        </div>
+
+                        <div class="cyber-panel request-builder-card anim-fade-in-up d-4">
+                            <div class="builder-header">
+                                <h2>Novo Lançamento</h2>
+                                <p>Adicione receitas ou despesas diretamente no caixa.</p>
+                            </div>
+                            <div class="builder-form-grid">
+                                <div class="builder-row">
+                                    <label class="builder-label" for="tx-desc">DESCRIÇÃO</label>
+                                    <input type="text" class="builder-input terminal-font" id="tx-desc" placeholder="Ex: Assinatura SaaS, Freelance..." autocomplete="off">
+                                </div>
+                                <div class="builder-row">
+                                    <label class="builder-label" for="tx-val">VALOR (R$)</label>
+                                    <input type="number" class="builder-input terminal-font" id="tx-val" placeholder="0.00" step="0.01">
+                                </div>
+                                <div class="builder-row">
+                                    <label class="builder-label" for="tx-type">TIPO</label>
+                                    <select class="builder-select terminal-font" id="tx-type">
+                                        <option value="receita">Receita (+)</option>
+                                        <option value="despesa">Despesa (-)</option>
+                                    </select>
+                                </div>
+                                <div class="builder-row">
+                                    <label class="builder-label" for="tx-cat">CATEGORIA</label>
+                                    <select class="builder-select terminal-font" id="tx-cat">
+                                        <option value="Freelance">Freelance</option>
+                                        <option value="SaaS">SaaS</option>
+                                        <option value="Servidores">Servidores</option>
+                                        <option value="Alimentação">Alimentação</option>
+                                        <option value="Investimentos">Investimentos</option>
+                                        <option value="Lazer">Lazer</option>
+                                    </select>
+                                </div>
+                                <button class="fire-btn" id="btn-fire">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3m0 0v3m0-3h3m-3 0H9m12 0a9 9 0 11-18 0 9 9 0 0118 0z" />
+                                    </svg>
+                                    <span>REGISTRAR LANÇAMENTO</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="cyber-panel bottom-config-card anim-fade-in-up d-4">
+                    <div class="config-item">
+                        <span class="config-title">Tema do Ecossistema</span>
+                        <div class="accent-theme-picker">
+                            <button class="accent-picker-dot active" data-color="emerald" aria-label="Tema Esmeralda"></button>
+                            <button class="accent-picker-dot" data-color="mint" aria-label="Tema Menta"></button>
+                            <button class="accent-picker-dot" data-color="gold" aria-label="Tema Ouro"></button>
+                            <button class="accent-picker-dot" data-color="cyan" aria-label="Tema Ciano"></button>
+                            <button class="accent-picker-dot" data-color="purple" aria-label="Tema Roxo"></button>
+                        </div>
+                    </div>
+                    <div class="config-item">
+                        <span class="config-title">Lançamentos Recorrentes</span>
+                        <button class="simulation-switch-btn" id="btn-toggle-sim">
+                            <span>Fluxo Ativo: OFF</span>
+                        </button>
+                    </div>
+                    <div class="config-item">
+                        <span class="config-title">Ações Rápidas de Simulação</span>
+                        <div class="config-btn-row">
+                            <button class="interactive-action-btn" id="btn-inject-income">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" />
+                                </svg>
+                                <span>Venda Grande</span>
+                            </button>
+                            <button class="interactive-action-btn" id="btn-inject-expense">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M13 17h8m0 0V9m0 8l-8-8-4 4-6-6" />
+                                </svg>
+                                <span>Gasto Inesperado</span>
+                            </button>
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+            <!-- VIEW METAS -->
+            <div id="view-metas" class="app-view">
+                <header class="anim-fade-in-up">
+                    <div class="header-meta">
+                        <h1 class="glow-accent">Poupança & Metas</h1>
+                        <p>Gerencie seus objetivos de economia e aloque recursos de forma inteligente.</p>
+                    </div>
+                </header>
+
+                <section class="stats-grid">
+                    <div class="cyber-panel stat-card">
+                        <div class="stat-header">
+                            <span>TOTAL RESERVADO EM METAS</span>
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                            </svg>
+                        </div>
+                        <div class="stat-val terminal-font glow-accent" id="stats-total-saved">R$ 0,00</div>
+                        <div class="stat-footer">
+                            <span class="stat-trend optimal">Investido</span>
+                            <span>acumulado em metas</span>
+                        </div>
+                    </div>
+                    <div class="cyber-panel stat-card">
+                        <div class="stat-header">
+                            <span>METAS ATIVAS</span>
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" />
+                            </svg>
+                        </div>
+                        <div class="stat-val terminal-font" id="stats-active-goals">0</div>
+                        <div class="stat-footer">
+                            <span class="stat-trend goal-highlight">Monitorando</span>
+                            <span>objetivos cadastrados</span>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="console-grid">
+                    <div class="cyber-panel terminal-panel" style="height: auto; min-height: 480px; padding: 1.5rem; display: flex; flex-direction: column;">
+                        <div class="builder-header" style="margin-bottom: 1.5rem;">
+                            <h2>Seus Objetivos Ativos</h2>
+                            <p>Aloque fundos clicando em depositar (+) ou resgatar (-) de cada meta individual.</p>
+                        </div>
+                        <div class="goals-list-grid" id="goals-container" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1.25rem; width: 100%;">
+                            <!-- Metas serão injetadas via JS -->
+                        </div>
+                    </div>
+
+                    <div class="cyber-panel request-builder-card" style="height: fit-content;">
+                        <div class="builder-header">
+                            <h2>Nova Meta de Poupança</h2>
+                            <p>Crie um novo objetivo de acúmulo financeiro.</p>
+                        </div>
+                        <div class="builder-form-grid">
+                            <div class="builder-row">
+                                <label class="builder-label" for="goal-name">NOME DO OBJETIVO</label>
+                                <input type="text" class="builder-input terminal-font" id="goal-name" placeholder="Ex: Reserva Emergência, Viagem..." autocomplete="off">
+                            </div>
+                            <div class="builder-row">
+                                <label class="builder-label" for="goal-target">VALOR ALVO (R$)</label>
+                                <input type="number" class="builder-input terminal-font" id="goal-target" placeholder="0.00" step="0.01">
+                            </div>
+                            <div class="builder-row">
+                                <label class="builder-label" for="goal-category">CATEGORIA</label>
+                                <select class="builder-select terminal-font" id="goal-category">
+                                    <option value="Trabalho">Trabalho</option>
+                                    <option value="Lazer">Lazer</option>
+                                    <option value="Estudos">Estudos</option>
+                                    <option value="Investimentos">Investimentos</option>
+                                    <option value="Reserva">Reserva de Emergência</option>
+                                </select>
+                            </div>
+                            <div class="builder-row">
+                                <label class="builder-label" for="goal-deadline">PRAZO DE CONCLUSÃO (OPCIONAL)</label>
+                                <input type="month" class="builder-input terminal-font" id="goal-deadline" style="color-scheme: dark;">
+                            </div>
+                            <div class="builder-row">
+                                <label class="builder-label" for="goal-priority">PRIORIDADE DA META</label>
+                                <select class="builder-select terminal-font" id="goal-priority">
+                                    <option value="Alta">Alta Prioridade</option>
+                                    <option value="Média" selected>Média Prioridade</option>
+                                    <option value="Baixa">Baixa Prioridade</option>
+                                </select>
+                            </div>
+                            <button class="fire-btn" id="btn-create-goal">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3m0 0v3m0-3h3m-3 0H9m12 0a9 9 0 11-18 0 9 9 0 0118 0z" />
+                                </svg>
+                                <span>CADASTRAR OBJETIVO</span>
+                            </button>
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+            <!-- VIEW RELATORIOS -->
+            <div id="view-relatorios" class="app-view">
+                <header class="anim-fade-in-up">
+                    <div class="header-meta">
+                        <h1 class="glow-accent">Relatórios Anuais</h1>
+                        <p>Consolidado de receitas, despesas e distribuição por categoria de lançamentos.</p>
+                    </div>
+                </header>
+
+                <section class="stats-grid">
+                    <div class="cyber-panel stat-card">
+                        <div class="stat-header">
+                            <span>SALDO ANUAL LÍQUIDO</span>
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
+                            </svg>
+                        </div>
+                        <div class="stat-val terminal-font glow-accent" id="report-net-balance">R$ 0,00</div>
+                        <div class="stat-footer">
+                            <span class="stat-trend optimal" id="report-health-badge">Lucro</span>
+                            <span>resultado operacional acumulado</span>
+                        </div>
+                    </div>
+                    <div class="cyber-panel stat-card">
+                        <div class="stat-header">
+                            <span>MÉDIAS OPERACIONAIS (MENSAL)</span>
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" />
+                            </svg>
+                        </div>
+                        <div class="stat-val terminal-font" style="font-size: 1.15rem; display: flex; flex-direction: column; gap: 0.25rem;">
+                            <span id="report-avg-income" style="color: var(--status-income); font-size: 1.05rem;">Entradas: R$ 0,00</span>
+                            <span id="report-avg-expense" style="color: var(--status-expense); font-size: 1.05rem;">Saídas: R$ 0,00</span>
+                        </div>
+                        <div class="stat-footer">
+                            <span class="stat-trend optimal">Calculado</span>
+                            <span>média mensal consolidada</span>
+                        </div>
+                    </div>
+                    <div class="cyber-panel stat-card">
+                        <div class="stat-header">
+                            <span>AUTONOMIA OPERACIONAL (RUNWAY)</span>
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+                            </svg>
+                        </div>
+                        <div class="stat-val terminal-font glow-accent" id="report-runway-val" style="color: var(--status-goal);">99 Meses</div>
+                        <div class="stat-footer" style="flex-direction: column; align-items: flex-start; gap: 0.25rem;">
+                            <div style="display: flex; justify-content: space-between; width: 100%; font-size: 0.78rem;">
+                                <span>Segurança Operacional</span>
+                                <span id="report-runway-status" class="stat-trend goal-highlight">Excelente</span>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="console-grid">
+                    <div class="cyber-panel terminal-panel" style="height: auto; min-height: 480px; padding: 1.5rem; display: flex; flex-direction: column;">
+                        <div class="builder-header" style="margin-bottom: 1.5rem; display: flex; justify-content: space-between; align-items: center;">
+                            <div>
+                                <h2>Consolidado Mensal</h2>
+                                <p>Detalhamento de receitas e despesas distribuídas pelos meses do ano vigente.</p>
+                            </div>
+                            <button class="simulation-switch-btn" id="btn-export-csv" style="padding: 0.5rem 0.85rem;">
+                                <span>Exportar CSV</span>
+                            </button>
+                        </div>
+                        <div style="overflow-x: auto; width: 100%;">
+                            <table class="report-table" style="width: 100%; border-collapse: collapse; text-align: left;">
+                                <thead>
+                                    <tr>
+                                        <th>MÊS</th>
+                                        <th>RECEITAS</th>
+                                        <th>DESPESAS</th>
+                                        <th>RESULTADO MENSAL</th>
+                                        <th>STATUS</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="report-months-body">
+                                    <!-- Linhas de dados preenchidos por JS -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div class="control-sidebar-grid">
+                        <div class="cyber-panel request-builder-card" style="height: fit-content;">
+                            <div class="builder-header">
+                                <h2>Distribuição por Categoria</h2>
+                                <p>Proporção de custos alocados por tag de categoria.</p>
+                            </div>
+                            <div class="category-breakdown-list" id="category-breakdown-container" style="display: flex; flex-direction: column; gap: 1.1rem; margin-top: 0.5rem;">
+                                <!-- Injetado por JS -->
+                            </div>
+                        </div>
+
+                        <div class="cyber-panel request-builder-card" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1rem; height: fit-content;">
+                            <div class="builder-header" style="width: 100%; margin-bottom: 0.25rem;">
+                                <h2>Gráfico de Alocação</h2>
+                                <p>Distribuição de despesas por categoria em formato donut.</p>
+                            </div>
+                            <div class="donut-chart-wrapper" style="position: relative; width: 180px; height: 180px;">
+                                <svg id="donut-svg" viewBox="0 0 200 200" style="width: 100%; height: 100%; transform: rotate(-90deg);"></svg>
+                                <div id="donut-center-info" style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); text-align: center; font-family: 'Outfit'; z-index: 10; pointer-events: none; width: 110px;">
+                                    <span id="donut-center-pct" style="font-size: 1.05rem; font-weight: 800; color: var(--accent); display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">R$ 0</span>
+                                    <span id="donut-center-label" style="display: block; font-size: 0.62rem; color: var(--text-secondary); text-transform: uppercase; margin-top: 2px;">Gasto Total</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+            <!-- VIEW CONFIG -->
+            <div id="view-config" class="app-view">
+                <header class="anim-fade-in-up">
+                    <div class="header-meta">
+                        <h1 class="glow-accent">Configurações do Ecossistema</h1>
+                        <p>Customize as variáveis do ledger, saldos operacionais iniciais e preferência de simulações.</p>
+                    </div>
+                </header>
+
+                <section class="console-grid" style="grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));">
+                    <div class="cyber-panel request-builder-card" style="padding: 2rem; height: fit-content;">
+                        <div class="builder-header" style="margin-bottom: 1.5rem;">
+                            <h2>Saldos Operacionais Iniciais</h2>
+                            <p>Configure a base financeira inicial utilizada para fins de telemetria.</p>
+                        </div>
+                        <div class="builder-form-grid">
+                            <div class="builder-row">
+                                <label class="builder-label" for="config-base-income">RECEITA BASE INICIAL (R$)</label>
+                                <input type="number" class="builder-input terminal-font" id="config-base-income" placeholder="12000.00" step="100">
+                            </div>
+                            <div class="builder-row">
+                                <label class="builder-label" for="config-base-expense">DESPESA BASE INICIAL (R$)</label>
+                                <input type="number" class="builder-input terminal-font" id="config-base-expense" placeholder="3400.00" step="100">
+                            </div>
+                            <button class="fire-btn" id="btn-save-config">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M8 7H5a2 2 0 00-2 2v9a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-3m-1 4l-3 3m0 0l-3-3m3 3V4" />
+                                </svg>
+                                <span>SALVAR PARÂMETROS</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="cyber-panel request-builder-card" style="padding: 2rem; display: flex; flex-direction: column; justify-content: space-between; height: fit-content;">
+                        <div>
+                            <div class="builder-header" style="margin-bottom: 1.5rem;">
+                                <h2>Simulação & Telemetria</h2>
+                                <p>Gerencie o sandbox local e reinicie a base de dados de transações do ledger.</p>
+                            </div>
+                            <div class="builder-form-grid">
+                                <div class="builder-row">
+                                    <label class="builder-label" for="config-sim-interval">INTERVALO DA SIMULAÇÃO (MILISSEGUNDOS)</label>
+                                    <input type="number" class="builder-input terminal-font" id="config-sim-interval" placeholder="5000" step="500" min="1000">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div style="margin-top: 2rem; display: flex; flex-direction: column; gap: 1rem;">
+                            <span class="builder-label" style="color: var(--status-expense); font-weight: 700;">ZONA DE PERIGO</span>
+                            <button class="fire-btn" id="btn-reset-factory" style="background: linear-gradient(135deg, var(--status-expense), #b91c1c); box-shadow: 0 4px 15px rgba(239, 68, 68, 0.3);">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                                </svg>
+                                <span>REINICIAR BANCO DE DADOS (RESET)</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="cyber-panel request-builder-card" style="padding: 2rem; display: flex; flex-direction: column; justify-content: space-between; height: fit-content;">
+                        <div>
+                            <div class="builder-header" style="margin-bottom: 1.5rem;">
+                                <h2>Backup & Segurança Contábil</h2>
+                                <p>Exporte o banco de dados completo do ledger em JSON para cópias de segurança ou carregue um arquivo de backup anterior.</p>
+                            </div>
+                            <div class="builder-form-grid" style="gap: 1.25rem;">
+                                <div class="builder-row">
+                                    <label class="builder-label">EXPORTAR BASE DE DADOS</label>
+                                    <button class="fire-btn" id="btn-export-backup" style="margin-top: 0; background: linear-gradient(135deg, var(--accent), #0284c7); box-shadow: 0 4px 15px rgba(2, 132, 199, 0.3);">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                            <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+                                        </svg>
+                                        <span>FAZER DOWNLOAD DO BACKUP (.JSON)</span>
+                                    </button>
+                                </div>
+                                <div class="builder-row" style="margin-top: 0.5rem;">
+                                    <label class="builder-label">IMPORTAR ARQUIVO DE BACKUP</label>
+                                    <div style="display: flex; gap: 0.5rem; align-items: center; width: 100%;">
+                                        <input type="file" id="input-import-backup" accept=".json" style="display: none;">
+                                        <button class="simulation-switch-btn" id="btn-trigger-import" style="flex-grow: 1; padding: 0.75rem; width: 100%;">
+                                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                                <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" />
+                                            </svg>
+                                            <span>SELECIONAR ARQUIVO JSON</span>
+                                        </button>
+                                    </div>
+                                    <span id="import-file-name" style="font-size: 0.72rem; color: var(--text-secondary); text-align: center; margin-top: 0.25rem; display: block; font-style: italic;">Nenhum arquivo selecionado</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                
+                <section class="cyber-panel bottom-config-card anim-fade-in-up d-4" style="grid-template-columns: 1fr; margin-top: 1.5rem; padding: 2rem; gap: 1.5rem; display: flex; flex-direction: column; align-items: flex-start;">
+                    <div class="builder-header" style="width: 100%;">
+                        <h2 style="font-size: 1.15rem; font-weight: 700; color: var(--accent);" class="glow-accent">Laboratório de Telemetria (Modo Demonstrativo)</h2>
+                        <p style="font-size: 0.82rem; color: var(--text-secondary); margin-top: 0.25rem;">Preencha o ecossistema com 6 meses de transações históricas reais simulando faturamento de SaaS, despesas de servidores cloud AWS, cafés corporativos e consultorias.</p>
+                    </div>
+                    <button class="fire-btn" id="btn-inject-history" style="background: linear-gradient(135deg, var(--accent), #06b6d4); max-width: 380px; margin-top: 0.5rem;">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z" />
+                        </svg>
+                        <span>GERAR 6 MESES DE DADOS OPERACIONAIS</span>
+                    </button>
+                </section>
+            </div>
+
+        </main>
+        
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
