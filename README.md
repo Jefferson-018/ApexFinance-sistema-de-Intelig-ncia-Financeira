@@ -23,7 +23,7 @@ Como o projeto utiliza apenas recursos nativos do navegador, não é necessária
 
 1. Clone o repositório:
    ```bash
-   git clone https://github.com/seu-usuario/apexfinance.git
+   git clone https://github.com/Jefferson-018/ApexFinance-sistema-de-Intelig-ncia-Financeira.git
    ```
 2. Abra o arquivo `index.html` em qualquer navegador web moderno.
 
